@@ -2,6 +2,18 @@
 
 > 早期版本的全部条目。近期版本见根目录 [CHANGELOG.md](../../CHANGELOG.md)。
 
+## [5.81.0] - 2026-11-30
+
+### Added
+
+（下一版攒着）
+
+### Changed
+
+- 第七监控周期终判（样本满 40 run：**代码面 0.0% 满分——第七周期通过 ✓**；与第五、六周期构成连续三个满分周期（三/五/六/七共四个满分）；「连续 2 次超 3% 回清单」全程未触发；下一监控周期从本终判起算）。
+
+- 依赖升级（Dependabot github-actions 组）：ossf/scorecard-action 2.5.0→2.6.0（Scorecard v5.7.0 + Go 1.27.4）、github/codeql-action upload-sarif 最新——CI 12/12 全绿后合入（PR #1741）。
+
 ## [5.80.0] - 2026-11-30
 
 ### Added
