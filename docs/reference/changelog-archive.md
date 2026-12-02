@@ -2,6 +2,16 @@
 
 > 早期版本的全部条目。近期版本见根目录 [CHANGELOG.md](../../CHANGELOG.md)。
 
+## [6.2.0] - 2026-12-01
+
+### Added
+
+（下一版攒着）
+
+### Changed
+
+- 第九监控周期进度更新（25 run / 代码面 0 失败——「连续 2 次超 3% 回清单」未触发；1 个平台面 cancelled 为 macOS runner 高发日现象，不计入压降判定；本机验证流程固化：全量前先清 ui server / mcp serve / service watch / 调试 Chrome 四类残留子进程）。
+
 ## [6.1.0] - 2026-12-01
 
 ### Added
