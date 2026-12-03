@@ -218,6 +218,7 @@
 | 703 轮第十一周期更新 | 21 run | 0 | **代码面 0 失败——「连续 2 次」未触发**；1 个平台面 cancelled（同 a0bc4e2，不计入判定） |
 | 705 轮第十一周期更新 | 24 run | 0 | **代码面 0 失败——「连续 2 次」未触发**；1 个平台面 cancelled（同 a0bc4e2，不计入判定） |
 | 707 轮第十一周期更新 | 27 run | 0 | **代码面 0 失败——「连续 2 次」未触发**；1 个平台面 cancelled（同 a0bc4e2，不计入判定） |
+| 709 轮第十一周期更新 | 30 run | 0 | **代码面 0 失败——「连续 2 次」未触发**；2 个平台面 cancelled（a0bc4e2 + 4238059；后者两次 rerun 均平台面已到 425 上限，下一提交 main run 作健康证据） |
 
 **终判口径修正（425 轮，已固化进 flaky-stats 脚本）**：整体失败率被 GitHub 平台面 cancelled 污染（33d4998：macos job 三次 attempt 日志 blob 均 BlobNotFound = 从未启动，rerun 无效，下一 commit 即绿）——flaky-stats 现自动剔分（非 success 的非聚合 job 全是 cancelled → 平台面；**聚合 job「CI 总览」被排除**——它会被子 job cancelled 连带判 failure）。当前 39 run：代码面失败 1（2.6%，即 b98d562=第五源，408 修复后 0）· 平台面 1（不计入）。判据：三 attempt 无日志 blob 即平台面，**不要无限 rerun**（423 轮实证）；下一 commit 的 run 做健康证据。
 
