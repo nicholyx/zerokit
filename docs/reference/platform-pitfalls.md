@@ -224,6 +224,7 @@
 | **715 轮第十一周期终判** | **40 run（满样本）** | **0** | **代码面 0.0% 满分——第十一周期通过 ✓**（与五~十构成连续七个满分周期；3 个平台面 cancelled 均不计入；「连续 2 次」全程未触发；第 40 个样本即本终判 PR 的 squash merge run——合入即满样自洽；下一监控周期从本终判起算） |
 | 717 轮第十二周期启动 | 新周期从 715 终判 commit（2026-12-03T22:39:30Z，git log UTC）起从零累计 | 0 | 首读 3 run / 代码面 0 失败——开局干净；监控命令 `node scripts/flaky-stats.mjs 2026-12-03T22:39:30Z`（规则不变；起点一律取 git log UTC 时间戳——%cI 带 +08:00 需换算成 UTC） |
 | 719 轮第十二周期更新 | 7 run | 0 | **代码面 0 失败——「连续 2 次」未触发** |
+| 721 轮第十二周期更新 | 10 run | 0 | **代码面 0 失败——「连续 2 次」未触发** |
 
 **终判口径修正（425 轮，已固化进 flaky-stats 脚本）**：整体失败率被 GitHub 平台面 cancelled 污染（33d4998：macos job 三次 attempt 日志 blob 均 BlobNotFound = 从未启动，rerun 无效，下一 commit 即绿）——flaky-stats 现自动剔分（非 success 的非聚合 job 全是 cancelled → 平台面；**聚合 job「CI 总览」被排除**——它会被子 job cancelled 连带判 failure）。当前 39 run：代码面失败 1（2.6%，即 b98d562=第五源，408 修复后 0）· 平台面 1（不计入）。判据：三 attempt 无日志 blob 即平台面，**不要无限 rerun**（423 轮实证）；下一 commit 的 run 做健康证据。
 
