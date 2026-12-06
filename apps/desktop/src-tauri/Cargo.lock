@@ -5061,7 +5061,7 @@ dependencies = [
 
 [[package]]
 name = "zerokit-desktop"
-version = "6.59.0"
+version = "6.60.0"
 dependencies = [
  "serde",
  "serde_json",
