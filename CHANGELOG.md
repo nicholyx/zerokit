@@ -6,6 +6,12 @@
 
 （下一版攒着）
 
+## [6.79.0] - 2026-12-08
+
+### Added
+
+（下一版攒着）
+
 ### Changed
 
 - 第十五监控周期进度更新（18 run / 代码面 0 失败——「连续 2 次超 3% 回清单」未触发；804 轮 GitHub 全站排队 40 分钟 queued 经 dispatch 换新 run 消解，平台面不计入）。
@@ -119,14 +125,4 @@
 ### Changed
 
 - 依赖升级（dependabot 两笔）：github-actions 组 codeql-action/upload-sarif 4.39.4 → 4.39.5；npm minor-patch 组 3 个小版本升级。
-
-## [6.67.0] - 2026-12-07
-
-### Added
-
-（下一版攒着）
-
-### Changed
-
-- 第十四监控周期进度更新（23 run / 代码面 0 失败——「连续 2 次超 3% 回清单」未触发）。
 
