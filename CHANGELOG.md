@@ -6,6 +6,12 @@
 
 （下一版攒着）
 
+## [6.80.0] - 2026-12-08
+
+### Added
+
+（下一版攒着）
+
 ### Changed
 
 - 第十五监控周期进度更新（21 run / 代码面 0 失败——样本过半，「连续 2 次超 3% 回清单」未触发）。
@@ -119,14 +125,4 @@
 ### Changed
 
 - 第十四监控周期进度更新（29 run / 代码面 0 失败——「连续 2 次超 3% 回清单」未触发；785 轮 macos mcpops356 undici 偶发经 rerun 消解，不计入周期代码面）。
-
-## [6.68.0] - 2026-12-07
-
-### Added
-
-（下一版攒着）
-
-### Changed
-
-- 依赖升级（dependabot 两笔）：github-actions 组 codeql-action/upload-sarif 4.39.4 → 4.39.5；npm minor-patch 组 3 个小版本升级。
 

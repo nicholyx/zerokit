@@ -2,6 +2,16 @@
 
 > 早期版本的全部条目。近期版本见根目录 [CHANGELOG.md](../../CHANGELOG.md)。
 
+## [6.68.0] - 2026-12-07
+
+### Added
+
+（下一版攒着）
+
+### Changed
+
+- 依赖升级（dependabot 两笔）：github-actions 组 codeql-action/upload-sarif 4.39.4 → 4.39.5；npm minor-patch 组 3 个小版本升级。
+
 ## [6.67.0] - 2026-12-07
 
 ### Added
