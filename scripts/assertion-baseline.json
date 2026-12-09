@@ -1,6 +1,12 @@
 {
   "assertions": 3609,
   "files": 213,
-  "note": "第二百七十一轮：断言数回归护栏基线。总数下降 = 条件断言静默跳过型结构丢失（270 轮事故）。抬基线走 sync-counts 常规同步；降基线必须 --force 显式确认。",
-  "updatedAt": "2026-11-23"
+  "note": "第二百七十一轮：断言数回归护栏基线。总数下降 = 条件断言静默跳过型结构丢失（270 轮事故）。抬基线走 sync-counts 常规同步；降基线必须 --force 显式确认。 第八百四十四轮平台感知：win32 基线 3608（distro unzip 条件断言合法跳过 1 条），其余平台 3609。",
+  "updatedAt": "2026-12-10",
+  "platformOverrides": {
+    "win32": {
+      "assertions": 3608,
+      "reason": "第八百四十四轮：distro-smoke 的「zip 通过系统 unzip 完整性校验」是环境条件断言——Windows runner 无 unzip 命令，测试自身按设计跳过（见 test/distro-smoke.mjs 第 34-37 行）。此为合法平台差异，非 270 轮静默跳过型结构丢失。"
+    }
+  }
 }

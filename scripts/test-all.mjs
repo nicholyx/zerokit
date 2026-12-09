@@ -164,8 +164,15 @@ console.log(`${files.length} 个测试文件，断言通过 ${passed} / ${passed
   const baselineFile = path.join(ROOT, 'scripts', 'assertion-baseline.json');
   try {
     const baseline = JSON.parse(fs.readFileSync(baselineFile, 'utf8'));
-    if (Number.isFinite(baseline.assertions) && passed < baseline.assertions && failed === 0) {
-      console.error(`⛔ 断言数回归：${passed} < 基线 ${baseline.assertions}（差 ${baseline.assertions - passed}）`);
+    // 第八百四十四轮：平台感知基线——platformOverrides 按 process.platform 取覆盖值
+    // （win32 基线 3608：distro unzip 条件断言在 Windows 无该命令时合法跳过 1 条）。
+    const ov = baseline.platformOverrides && baseline.platformOverrides[process.platform];
+    const baselineN = ov && Number.isFinite(ov.assertions) ? ov.assertions : baseline.assertions;
+    if (ov && Number.isFinite(ov.assertions) && process.platform !== 'darwin' && !process.env.ZEROKIT_BASELINE_QUIET) {
+      console.log(`（基线平台感知：${process.platform} 基线 ${baselineN}${baselineN !== baseline.assertions ? `（默认 ${baseline.assertions}，条件断言差异 ${baseline.assertions - baselineN} 条）` : ''}）`);
+    }
+    if (Number.isFinite(baselineN) && passed < baselineN && failed === 0) {
+      console.error(`⛔ 断言数回归：${passed} < 基线 ${baselineN}（差 ${baselineN - passed}）`);
       console.error('   全绿但计数降 = 测试被静默跳过型结构丢失（参考 270 轮事故：重写吞分支）。');
       console.error('   排查：git stash 后对照基线跑一遍；恢复后若确认要删测试，--force 降基线。');
       process.exit(1);
