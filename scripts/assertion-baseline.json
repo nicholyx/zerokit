@@ -1,12 +1,16 @@
 {
   "assertions": 3609,
   "files": 213,
-  "note": "第二百七十一轮：断言数回归护栏基线。总数下降 = 条件断言静默跳过型结构丢失（270 轮事故）。抬基线走 sync-counts 常规同步；降基线必须 --force 显式确认。 第八百四十四轮平台感知：win32 基线 3608（distro unzip 条件断言合法跳过 1 条），其余平台 3609。",
-  "updatedAt": "2026-12-10",
+  "note": "默认基线 3609；win32 平台感知 3608（distro unzip 条件断言）、linux 平台感知 3608（clipboard xclip 条件断言）——均为环境条件断言合法跳过。",
+  "updatedAt": "2026-12-12",
   "platformOverrides": {
     "win32": {
       "assertions": 3608,
       "reason": "第八百四十四轮：distro-smoke 的「zip 通过系统 unzip 完整性校验」是环境条件断言——Windows runner 无 unzip 命令，测试自身按设计跳过（见 test/distro-smoke.mjs 第 34-37 行）。此为合法平台差异，非 270 轮静默跳过型结构丢失。"
+    },
+    "linux": {
+      "assertions": 3608,
+      "reason": "第九百零二轮：clipboard-smoke 的「轮询器单轮冒烟」是环境条件断言——Linux CI runner 无 xclip/xsel（apt 源瞬态失败时 job 显式 warning），测试自身按设计走 SKIP 分支（见 test/clipboard-smoke.mjs 第 253-263 行）。同 844 轮 win32 形态，合法平台差异，非静默跳过型结构丢失。"
     }
   }
 }
