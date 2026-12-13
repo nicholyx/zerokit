@@ -2,6 +2,16 @@
 
 > 早期版本的全部条目。近期版本见根目录 [CHANGELOG.md](../../CHANGELOG.md)。
 
+## [6.128.0] - 2026-12-12
+
+### Added
+
+（下一版攒着）
+
+### Fixed
+
+- 断言基线护栏补 linux 平台感知覆盖（3608）：clipboard-smoke 的「轮询器单轮冒烟」是环境条件断言——Linux CI runner 无 xclip/xsel（apt 源瞬态失败时 job 显式 warning），测试按设计走 SKIP 分支。同 844 轮 win32 形态；默认基线仍 3609，非降级。
+
 ## [6.127.0] - 2026-12-12
 
 ### Added
