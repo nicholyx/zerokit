@@ -6,6 +6,12 @@
 
 （下一版攒着）
 
+## [6.158.0] - 2026-12-15
+
+### Added
+
+（下一版攒着）
+
 ### Changed
 
 - 第二十一监控周期进度更新（15 run / 代码面 0 失败——「连续 2 次超 3% 回清单」未触发；3 笔失败 run 均为 macos cancelled 平台面不计入——macos runner 供给持续不稳，958/960 轮均有 rerun 竞态消解形态）。
@@ -119,14 +125,4 @@
 ### Changed
 
 - 依赖例行更新（dependabot 批处理 4 项）：serde_json 1.0.156（Cargo）、actions/setup-node 7.2.0、@anthropic-ai/sdk 1.17.0、dtolnay/rust-toolchain ref 更新——各 PR CI 全绿后合并。
-
-## [6.146.0] - 2026-12-14
-
-### Added
-
-（下一版攒着）
-
-### Changed
-
-- 第二十监控周期进度更新（21 run / 代码面 0 失败——「连续 2 次超 3% 回清单」未触发）。
 
