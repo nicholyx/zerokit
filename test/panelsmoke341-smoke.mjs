@@ -54,7 +54,7 @@ const tok = (page0.match(/['"]([0-9a-f]{48})['"]/) ?? [])[1] ?? '';
 // Chrome 起来（找可执行文件——三候选）
 
 const dbgPort = String(49000 + (process.pid % 1000));
-try { spawnSync('pkill', ['-f', 'remote-debugging-port']); } catch { /* 无旧实例 */ }
+try { spawnSync('pkill', ['-f', 'ps341-chrome-']); } catch { /* 只清本测试特征目录（ps341-chrome-），不全局 pkill——并发自伤根因（第九百六十三轮修复） */ }
 await new Promise((r) => setTimeout(r, 600));
 const chrome = spawn(CHROME, [`--remote-debugging-port=${dbgPort}`, '--user-data-dir=' + fs.mkdtempSync(path.join(os.tmpdir(), 'ps341-chrome-')), '--headless=new', '--no-sandbox', '--disable-gpu', '--no-first-run', '--no-default-browser-check', 'about:blank'], { stdio: 'ignore', detached: true });
 chrome.on('exit', (c) => { if (process.env.ZK_DBG) process.stderr.write('[chrome exit ' + c + ']\n'); });

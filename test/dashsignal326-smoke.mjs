@@ -55,7 +55,7 @@ if (CHROME) {
   let up2 = false;
   child2.stdout.on('data', (d) => { if (String(d).includes('已就绪')) up2 = true; });
   for (let i = 0; i < 40 && !up2; i++) await new Promise((r) => setTimeout(r, 250));
-  try { spawnSync('pkill', ['-f', 'remote-debugging-port']); } catch { /* 无残例 */ }
+  try { spawnSync('pkill', ['-f', 'ds-chrome-']); } catch { /* 只清本测试特征目录，不全局 pkill——并发自伤根因（第九百六十三轮修复） */ }
       await new Promise((r) => setTimeout(r, 600));
       const chrome2 = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${49600 + (process.pid % 300)}`, '--user-data-dir=' + fs.mkdtempSync(path.join(os.tmpdir(), 'ds-chrome-')), '--no-first-run', 'about:blank'], { stdio: 'ignore', detached: true });
   await new Promise((r) => setTimeout(r, 3000));
@@ -67,7 +67,7 @@ if (CHROME) {
       await new Promise((r) => setTimeout(r, 800));
     }
     if (!tgt) {
-      try { spawnSync('pkill', ['-f', 'remote-debugging-port']); } catch { /* */ }
+      try { spawnSync('pkill', ['-f', 'ds-chrome-']); } catch { /* 同上：定向清理 */ }
       await new Promise((r) => setTimeout(r, 800));
       const chrome2b = spawn(CHROME, ['--headless=new', '--no-sandbox', '--disable-gpu', `--remote-debugging-port=${49600 + (process.pid % 300)}`, '--user-data-dir=' + fs.mkdtempSync(path.join(os.tmpdir(), 'ds-chrome-b-')), '--no-first-run', 'about:blank'], { stdio: 'ignore', detached: true });
       await new Promise((r) => setTimeout(r, 4000));
