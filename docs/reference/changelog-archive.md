@@ -2,6 +2,16 @@
 
 > 早期版本的全部条目。近期版本见根目录 [CHANGELOG.md](../../CHANGELOG.md)。
 
+## [6.147.0] - 2026-12-14
+
+### Added
+
+（下一版攒着）
+
+### Changed
+
+- 依赖例行更新（dependabot 批处理 4 项）：serde_json 1.0.156（Cargo）、actions/setup-node 7.2.0、@anthropic-ai/sdk 1.17.0、dtolnay/rust-toolchain ref 更新——各 PR CI 全绿后合并。
+
 ## [6.146.0] - 2026-12-14
 
 ### Added
