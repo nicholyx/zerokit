@@ -125,7 +125,7 @@ jobs:
       # 产物会分发给最终用户，宁可每次全量编译也不用可被其它工作流污染的缓存。
 
       - name: 构建安装包并上传
-        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # action-v1.0.0
+        uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # action-v1.0.1
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
