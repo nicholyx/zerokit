@@ -6,9 +6,17 @@
 
 （下一版攒着）
 
+## [6.220.0] - 2027-01-02
+
+### Added
+
+（下一版攒着）
+
 ### Changed
 
 - 第二十六监控周期进度更新（6 run / 代码面 0 失败——「连续 2 次超 3% 回清单」未触发）。
+
+- 依赖更新（dependabot 三组，会话中断期间积累）：npm minor-patch（@anthropic-ai/sdk 1.17.0→1.23.0、@modelcontextprotocol/sdk、@tauri-apps/cli、@types/node）+ github-actions（tauri-action 1.0.0→1.0.1、codeql upload-sarif）+ cargo minor-patch（serde_json 1.0.156→1.0.157、serde）——全部 minor/patch 级，合并后本机全量 3609/3609 回归绿。
 
 ## [6.219.0] - 2026-12-21
 
@@ -119,14 +127,4 @@
 ### Changed
 
 - 第二十五监控周期进度更新（12 run / 代码面 0 失败——「连续 2 次超 3% 回清单」未触发）。
-
-## [6.208.0] - 2026-12-20
-
-### Added
-
-（下一版攒着）
-
-### Changed
-
-- 第二十五监控周期进度更新（9 run / 代码面 0 失败——「连续 2 次超 3% 回清单」未触发）。
 
